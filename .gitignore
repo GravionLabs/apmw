@@ -15,5 +15,8 @@ node_modules/
 .vitepress/dist/
 
 
-# APM dependencies
-apm_modules/
+# local agent state: only the installed skills and the project config are tracked
+/.agents/*
+!/.agents/skills/
+!/.agents/config.json
+!/.agents/lessons/
