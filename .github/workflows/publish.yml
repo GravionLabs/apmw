@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
       - name: Determine version
         id: version
-        uses: GravionLabs/ci/versioning/determine-version@main
+        uses: GravionLabs/ci/versioning/determine-version@v1
         with:
           gitversion-config-file: GitVersion.yml
 
@@ -39,12 +39,12 @@ jobs:
     needs: determine-version
     steps:
       - name: Build
-        uses: GravionLabs/ci/python/build@main
+        uses: GravionLabs/ci/python/build@v1
         with:
           version: ${{ needs.determine-version.outputs.python-version }}
 
       - name: Test
-        uses: GravionLabs/ci/python/test@main
+        uses: GravionLabs/ci/python/test@v1
 
   build-executables:
     name: Build executable (${{ matrix.suffix }})
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Setup Python (uv)
-        uses: GravionLabs/ci/python/setup@main
+        uses: GravionLabs/ci/python/setup@v1
 
       - name: Install dependencies
         run: uv sync
@@ -92,7 +92,7 @@ jobs:
       - build-test
     steps:
       - name: Publish Python package
-        uses: GravionLabs/ci/python/pypi/publish@main
+        uses: GravionLabs/ci/python/pypi/publish@v1
         with:
           download-artifact: 'true'
 
@@ -108,7 +108,7 @@ jobs:
       contents: write
     steps:
       - name: Create GitHub Release
-        uses: GravionLabs/ci/versioning/gh-release@main
+        uses: GravionLabs/ci/versioning/gh-release@v1
         with:
           version: ${{ needs.determine-version.outputs.semver }}
           tag-prefix: v
