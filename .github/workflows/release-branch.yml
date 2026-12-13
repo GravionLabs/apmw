@@ -1,6 +1,6 @@
 # Push to a release branch: keeps the release PR open, labels merged issues and sets the project Status/Needs.
-# Reusable workflow GravionLabs/ci release-branch.yml. GH_PAT (classic PAT, scope repo) makes the release PR run its required checks;
-# PROJECT_TOKEN (classic PAT, scope project) is optional and falls back to GH_PAT. Explicit secrets, not `secrets: inherit`.
+# Reusable workflow GravionLabs/ci release-branch.yml. CI_APP_ID and CI_APP_PRIVATE_KEY (the CI GitHub App) make the release PR
+# run its required checks; PROJECT_TOKEN (classic PAT, scope project) is optional. Explicit secrets, not `secrets: inherit`.
 name: Release branch
 
 on:
@@ -19,5 +19,6 @@ jobs:
     with:
       project-url: https://github.com/users/GravionLabs/projects/17
     secrets:
-      GH_PAT: ${{ secrets.GH_PAT }}
+      CI_APP_ID: ${{ secrets.CI_APP_ID }}
+      CI_APP_PRIVATE_KEY: ${{ secrets.CI_APP_PRIVATE_KEY }}
       PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
