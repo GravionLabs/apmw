@@ -1,26 +1,4 @@
 {
   "version": 2,
-  "skills": {
-    "py-create-project": {
-      "source": "GravionLabs/skills",
-      "commit": "2ee5d888fc8f9964f1554327b8a8074705c9cb65",
-      "sourceType": "github",
-      "skillPath": "skills/py/py-create-project/SKILL.md",
-      "computedHash": "44807aabc96f3f23f2fd11cbf12dfeabe5f5b0e6dda6986269d8b52cb1b494d5"
-    },
-    "py-implementation": {
-      "source": "GravionLabs/skills",
-      "commit": "2ee5d888fc8f9964f1554327b8a8074705c9cb65",
-      "sourceType": "github",
-      "skillPath": "skills/py/py-implementation/SKILL.md",
-      "computedHash": "c92845d1cb0cdabf14b7d3bc891c3bc2de2bf27bcac03bcf02d17c10cebc1e87"
-    },
-    "py-test": {
-      "source": "GravionLabs/skills",
-      "commit": "2ee5d888fc8f9964f1554327b8a8074705c9cb65",
-      "sourceType": "github",
-      "skillPath": "skills/py/py-test/SKILL.md",
-      "computedHash": "796c1294556078c65699144ee665aac08a2cebea6330ec2a7e530450fae77748"
-    }
-  }
+  "skills": {}
 }
