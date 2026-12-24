@@ -3,13 +3,9 @@ name: Publish apmw
 on:
   push:
     branches: [main]
+  # No path filter: Build & Test is a required check, and a skipped workflow would block the pull request.
   pull_request:
-    branches: [main]
-    # Docs-only changes are checked by pages.yml.
-    paths-ignore:
-      - 'docs/**'
-      - 'apps/site/**'
-      - '.github/workflows/pages.yml'
+    branches: [main, release/next]
   workflow_dispatch:
 
 permissions:
