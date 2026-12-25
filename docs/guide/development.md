@@ -20,6 +20,10 @@ The guide in `docs/` is published with VitePress (`apps/site`):
 ```bash
 pnpm install
 pnpm --filter @apmw/site dev     # preview with hot reload
-pnpm --filter @apmw/site test    # sidebar list matches the pages on disk
+pnpm --filter @apmw/site test    # sidebar list matches the pages on disk, Pages workflow call
 pnpm --filter @apmw/site build   # fails on dead links
 ```
+
+A push to `main` deploys the site through the shared Pages workflow of
+[GravionLabs/ci](https://github.com/GravionLabs/ci) (`.github/workflows/pages.yml`), with the Node
+version of `.nvmrc`. Pull requests and manual runs only build it.
