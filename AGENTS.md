@@ -11,8 +11,9 @@ was removed because apm-hub no longer ships agent source files.
   `docs/guide/README.md`); the README keeps only intro, install, usage and links. Move user-facing
   documentation here, not into the README.
 - `apps/site/` — the documentation site (VitePress, `srcDir` is `docs/`), published on GitHub Pages
-  by `.github/workflows/pages.yml`. `pnpm --filter @apmw/site dev` to preview, `build` fails on dead
-  links, `test` checks that the sidebar list in `docs/guide/README.md` matches the pages on disk.
+  by `.github/workflows/pages.yml` (a call of the shared workflow of GravionLabs/ci; Node version in `.nvmrc`). `pnpm --filter @apmw/site dev` to preview, `build` fails on dead
+  links, `test` checks that the sidebar list in `docs/guide/README.md` matches the pages on disk, and the
+  Pages workflow call.
 - `src/apmw/__init__.py` — the entire package: argument parsing, OpenCode plugin placement, and `apm`
   subprocess invocation all live in this single file.
 - `tests/test_cli.py` — CLI-level tests: argument parsing, `main()` dispatch, global paths, OpenCode plugin
