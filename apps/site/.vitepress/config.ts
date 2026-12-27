@@ -18,6 +18,8 @@ export default defineConfig({
   base,
   // The site is the documentation of the repository: its pages are the files of `docs`.
   srcDir: '../../docs',
+  // Text for coding agents, not a page of the documentation.
+  srcExclude: ['agents-md-refs/**'],
   // `docs/guide/README.md` is what GitHub shows for the folder, and the home of the guide here.
   rewrites: { 'guide/README.md': 'guide/index.md' },
   cleanUrls: true,
