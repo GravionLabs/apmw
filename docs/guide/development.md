@@ -10,6 +10,8 @@ uv run pytest
 ## Tests
 
 `uv run pytest` is offline. The plugin tests use the fixture project in `tests/fixtures/plugins`.
+`tests/test_agents_md.py` fails when an `AGENTS.md` or a file under `docs/agents-md-refs/` has more
+than 8,000 characters, or when no `AGENTS.md` names such a reference file.
 
 No linter or formatter is configured — don't introduce one speculatively.
 
