@@ -1,17 +1,18 @@
 ---
-layout: home
 title: apmw
+template: splash
 hero:
+  actions:
+    - text: Read the guide
+      link: /guide/
+      variant: primary
+    - text: GitHub
+      link: https://github.com/GravionLabs/apmw
+      variant: secondary
+vpHero:
   name: apmw
   text: apm, plus OpenCode plugins
   tagline: Runs apm install or update and then places the OpenCode plugins of the installed packages.
-  actions:
-    - theme: brand
-      text: Read the guide
-      link: /guide/
-    - theme: alt
-      text: GitHub
-      link: https://github.com/GravionLabs/apmw
 features:
   - title: Wraps the real apm
     details: apmw install and apmw update call apm and copy the OpenCode plugins of the installed packages afterwards.

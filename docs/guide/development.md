@@ -17,13 +17,13 @@ No linter or formatter is configured — don't introduce one speculatively.
 
 ## Documentation site
 
-The guide in `docs/` is published with VitePress (`apps/site`):
+The guide in `docs/` is published with Astro Starlight (`apps/site`):
 
 ```bash
 pnpm install
 pnpm --filter @apmw/site dev     # preview with hot reload
-pnpm --filter @apmw/site test    # sidebar list matches the pages on disk, Pages workflow call
-pnpm --filter @apmw/site build   # fails on dead links
+pnpm --filter @apmw/site test    # pages, links and paths of the built site, Pages workflow call
+pnpm --filter @apmw/site build   # fails on broken internal links
 ```
 
 A push to `main` deploys the site through the shared Pages workflow of
