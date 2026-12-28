@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { guidePages, sidebarOf } from '../.vitepress/sidebar';
+import { guidePages, sidebarOf } from '../src/lib/sidebar.mts';
 
 const docs = resolve(import.meta.dirname, '../../../docs');
 const readme = readFileSync(resolve(docs, 'guide/README.md'), 'utf8');
@@ -54,7 +54,9 @@ describe('the sidebar of the real guide', () => {
 
   it('starts with the guide home, then the pages of the list', () => {
     const sidebar = sidebarOf(readme);
-    expect(sidebar[0].items[0]).toEqual({ text: 'Overview', link: '/guide/' });
-    expect(sidebar[0].items.slice(1)).toEqual(pages);
+    expect(sidebar[0].items[0]).toEqual({ label: 'Overview', link: '/guide/' });
+    expect(sidebar[0].items.slice(1)).toEqual(
+      pages.map(({ text, link }) => ({ label: text, link })),
+    );
   });
 });

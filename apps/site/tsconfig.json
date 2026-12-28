@@ -9,7 +9,8 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "types": ["vitest/globals", "node"],
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": [".vitepress/**/*.ts", "tests/**/*.ts", "vitest.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.mts", ".astro/types.d.ts", "tests/**/*.ts", "vitest.config.ts"]
 }

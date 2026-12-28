@@ -1,0 +1,7 @@
+# Our own reusable workflows follow their major tag (@v1); every other action must be pinned to a commit SHA.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "GravionLabs/ci/*": ref-pin
+        "*": hash-pin

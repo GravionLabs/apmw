@@ -2,20 +2,25 @@
   "name": "@apmw/site",
   "version": "0.0.0",
   "private": true,
-  "description": "The documentation site: docs/guide as a website (VitePress), published on GitHub Pages.",
+  "description": "The documentation site: docs/guide as a website (Astro Starlight), published on GitHub Pages.",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "astro sync && tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7",
+    "@astrojs/starlight": "~0.43.4",
+    "@gravionlabs/helix-starlight": "23.15.0",
+    "astro": "^7",
+    "starlight-links-validator": "^0.27.2"
   },
   "devDependencies": {
-    "@types/node": "^24.19.1",
+    "@types/node": "^26",
     "typescript": "~6.0.2",
-    "vite": "^7.3.7",
-    "vitepress": "^1.6.4",
     "vitest": "^5.0.0"
   }
 }

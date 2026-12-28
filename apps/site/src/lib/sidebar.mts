@@ -16,12 +16,8 @@ export function guidePages(readme: string): SidebarItem[] {
   return items;
 }
 
-/** The sidebar of the site: the guide home, then its pages in the order of the list. */
+/** The sidebar of the site (Starlight items): the guide home, then its pages in the order of the list. */
 export function sidebarOf(readme: string) {
-  return [
-    {
-      text: 'User guide',
-      items: [{ text: 'Overview', link: '/guide/' }, ...guidePages(readme)],
-    },
-  ];
+  const pages = guidePages(readme).map(({ text, link }) => ({ label: text, link }));
+  return [{ label: 'User guide', items: [{ label: 'Overview', link: '/guide/' }, ...pages] }];
 }
