@@ -9,10 +9,9 @@ build/
 .coverage
 coverage.xml
 
-# VitePress (apps/site)
+# Astro (apps/site)
 node_modules/
-.vitepress/cache/
-.vitepress/dist/
+.astro/
 
 
 # local agent state: only the installed skills and the project config are tracked

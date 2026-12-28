@@ -1,6 +1,6 @@
 name: Pages
 
-# The documentation site on GitHub Pages: docs/guide as a website (apps/site, VitePress), built and deployed by the
+# The documentation site on GitHub Pages: docs/guide as a website (apps/site, Astro Starlight), built and deployed by the
 # shared workflow of GravionLabs/ci. It reads the Node version from .nvmrc.
 # Pull requests that touch the site or its documents build it, so a broken link is found before the
 # merge; a manual run only builds too. Only a push to main deploys, and the whole job runs outside pull
