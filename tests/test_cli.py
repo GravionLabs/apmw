@@ -1,4 +1,6 @@
+import json
 import shutil
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 
 import pytest
@@ -215,3 +217,66 @@ def test_install_places_plugin_after_apm(tmp_path: Path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["apmw", "install", "-p", "opencode"])
     main()
     assert (tmp_path / ".opencode" / "plugins" / "hooks.ts").read_text() == "// x\n"
+
+
+class _FakeDistribution:
+    def __init__(self, version: str | None, direct_url: dict | None = None) -> None:
+        self.version = version
+        self._direct_url = direct_url
+
+    def read_text(self, filename: str) -> str | None:
+        if filename != "direct_url.json" or self._direct_url is None:
+            return None
+        return json.dumps(self._direct_url)
+
+
+def _version_output(monkeypatch, capsys, dist: _FakeDistribution) -> str:
+    monkeypatch.setattr("apmw.metadata.distribution", {"apmw": dist}.__getitem__)
+    monkeypatch.setattr("sys.argv", ["apmw", "--version"])
+    with pytest.raises(SystemExit) as exit_info:
+        main()
+    assert exit_info.value.code == 0
+    return capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "direct_url",
+    [
+        None,
+        {"url": "https://example.org/apmw.whl", "archive_info": {}},
+        {"url": "file:///src/apmw", "dir_info": {}},
+    ],
+)
+def test_version_of_a_release(monkeypatch, capsys, direct_url: dict | None):
+    assert _version_output(monkeypatch, capsys, _FakeDistribution("1.2.3", direct_url)) == "apmw 1.2.3\n"
+
+
+def test_version_of_an_editable_install_names_the_directory(tmp_path: Path, monkeypatch, capsys):
+    checkout = tmp_path / ("a long directory name " * 5).strip()
+    dist = _FakeDistribution("0.1.0", {"url": checkout.as_uri(), "dir_info": {"editable": True}})
+    assert _version_output(monkeypatch, capsys, dist) == f"apmw 0.1.0 (editable, {checkout})\n"
+
+
+def test_version_without_version_in_metadata_is_unknown(monkeypatch, capsys):
+    assert _version_output(monkeypatch, capsys, _FakeDistribution(None)) == "apmw unknown\n"
+
+
+def test_version_without_metadata_is_unknown(monkeypatch, capsys):
+    def missing(name: str):
+        raise PackageNotFoundError(name)
+
+    monkeypatch.setattr("apmw.metadata.distribution", missing)
+    monkeypatch.setattr("sys.argv", ["apmw", "--version"])
+    with pytest.raises(SystemExit) as exit_info:
+        main()
+    assert exit_info.value.code == 0
+    assert capsys.readouterr().out == "apmw unknown\n"
+
+
+@pytest.mark.parametrize("command", ["install", "update"])
+def test_version_after_a_subcommand_is_passed_to_apm(monkeypatch, command: str):
+    calls = []
+    monkeypatch.setattr("apmw.run_apm", lambda sub, apm_args: calls.append((sub, apm_args)) or 0)
+    monkeypatch.setattr("sys.argv", ["apmw", command, "--version", "-p", "claude"])
+    main()
+    assert calls == [(command, ["--version"])]
