@@ -1,10 +1,14 @@
 import argparse
+import json
 import os
 import platform as _platform
 import shutil
 import subprocess
 import sys
+from importlib import metadata
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
 
 TARGET_DIRS = {
@@ -59,6 +63,28 @@ def get_global_agents_dirs(target: str) -> list[Path]:
     return [resolve_path(d) for d in dirs]
 
 
+def _version_line() -> str:
+    try:
+        # PyInstaller only bundles the metadata when the name is a literal here.
+        dist = metadata.distribution("apmw")
+        version = dist.version
+    except (metadata.PackageNotFoundError, KeyError):
+        version = None
+    if not version:
+        return "apmw unknown"
+    direct_url = json.loads(dist.read_text("direct_url.json") or "{}")
+    if not direct_url.get("dir_info", {}).get("editable"):
+        return f"apmw {version}"
+    return f"apmw {version} (editable, {url2pathname(urlsplit(direct_url['url']).path)})"
+
+
+# argparse's own "version" action re-wraps the text, which would break a long directory.
+class _VersionAction(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None) -> None:
+        print(_version_line())
+        parser.exit()
+
+
 def _add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "-p", "--platform",
@@ -78,6 +104,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="apmw",
         description="Wrapper for the apm CLI that places OpenCode plugins after install and update.",
+    )
+    parser.add_argument(
+        "--version",
+        action=_VersionAction,
+        nargs=0,
+        help="Show the installed version and exit",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
