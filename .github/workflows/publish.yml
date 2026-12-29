@@ -64,11 +64,15 @@ jobs:
       - name: Setup Python (uv)
         uses: GravionLabs/ci/python/setup@v1
 
+      # The executable bundles the installed metadata: `apmw --version` reads the version from it.
       - name: Install dependencies
-        run: uv sync
+        shell: bash
+        run: |
+          uv version "${{ needs.determine-version.outputs.python-version }}"
+          uv sync --no-editable
 
       - name: Build executable
-        run: uv run --with pyinstaller pyinstaller --onefile --name apmw-${{ matrix.suffix }} scripts/apmw_entrypoint.py
+        run: uv run --no-sync --with pyinstaller pyinstaller --onefile --name apmw-${{ matrix.suffix }} scripts/apmw_entrypoint.py
 
       - name: Upload executable artifact
         uses: actions/upload-artifact@v4
