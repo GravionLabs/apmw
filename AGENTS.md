@@ -29,4 +29,3 @@ flat and terse — match what's already there rather than adding documentation b
 ## Read before
 
 - Before changing user-facing documentation (`README.md`, `docs/`), read `docs/agents-md-refs/documentation.md`.
-- Before creating or retitling an issue, read `docs/agents-md-refs/issues.md`.
