@@ -18,8 +18,6 @@ pnpm --filter @apmw/site build
 ## Repo rules
 
 - No linter or formatter is configured in `pyproject.toml` — don't introduce one speculatively.
-- To add a rule to `AGENTS.md`, don't edit it: write the rule under "Suggested AGENTS.md additions" in the
-  pull request description; a person decides.
 
 ## Code style
 
