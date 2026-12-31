@@ -23,7 +23,3 @@ pnpm --filter @apmw/site build
 
 No docstrings and minimal comments (only where a non-obvious rationale needs capturing). Keep additions
 flat and terse — match what's already there rather than adding documentation blocks.
-
-## Read before
-
-- Before changing user-facing documentation (`README.md`, `docs/`), read `docs/agents-md-refs/documentation.md`.
