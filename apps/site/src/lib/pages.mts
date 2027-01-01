@@ -1,5 +1,5 @@
-/** The pages, relative to `docs`: all but the text for coding agents. */
-export const PAGE_PATTERN = ['**/*.md', '!agents-md-refs/**'];
+/** The pages, relative to `docs`. */
+export const PAGE_PATTERN = ['**/*.md'];
 
 /** `docs/guide/README.md` is what GitHub shows for the folder, and the home of the guide here. */
 export function pageId(entry: string): string {

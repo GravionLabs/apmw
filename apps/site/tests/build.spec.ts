@@ -21,7 +21,7 @@ describe('the built site', () => {
 
   afterAll(() => rmSync(out, { recursive: true, force: true }));
 
-  it('has every published page at its path, and no reference file of AGENTS.md', () => {
+  it('has every published page at its path', () => {
     const html = readdirSync(out, { recursive: true, encoding: 'utf8' })
       .map((f) => f.replaceAll('\\', '/'))
       .filter((f) => f.endsWith('.html'));
@@ -35,7 +35,6 @@ describe('the built site', () => {
         'guide/global-install.html',
       ]),
     );
-    expect(html.filter((f) => f.startsWith('agents-md-refs'))).toEqual([]);
   });
 
   it('has nav, sidebar, hero, feature cards, search index and edit links', () => {
